@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HAITEX - Bikin Kaos Satuan Tanpa Ribet</title>
+    
+    <!-- Load Tailwind & Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Load Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#cae6ff",
+                        "garment-grey": "#64686D",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#4b4546",
+                        "on-secondary-fixed": "#1e1b1c",
+                        "surface-muted": "#F5F7F9",
+                        "outline-variant": "#e0c0b2",
+                        "secondary": "#635d5e",
+                        "on-tertiary-fixed-variant": "#004b6f",
+                        "primary": "#a04100",
+                        "action-orange": "#F36F21",
+                        "on-surface-variant": "#584238",
+                        "inverse-on-surface": "#ffede6",
+                        "surface-container-low": "#fff1eb",
+                        "primary-container": "#f36f21",
+                        "on-primary-fixed-variant": "#7a3000",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#8cceff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#531e00",
+                        "tertiary": "#006492",
+                        "surface-bright": "#fff8f6",
+                        "ink-black": "#231F20",
+                        "secondary-container": "#e9e0e1",
+                        "surface-container-high": "#fbe3da",
+                        "background": "#fff8f6",
+                        "on-background": "#251913",
+                        "surface-dim": "#edd5cc",
+                        "surface-container-highest": "#f5ded4",
+                        "primary-fixed-dim": "#ffb693",
+                        "tertiary-container": "#009fe5",
+                        "on-tertiary-fixed": "#001e2f",
+                        "safety-yellow": "#F9BC0B",
+                        "surface": "#fff8f6",
+                        "on-tertiary-container": "#00324c",
+                        "surface-container": "#ffeae1",
+                        "inverse-surface": "#3b2d27",
+                        "primary-fixed": "#ffdbcc",
+                        "on-primary": "#ffffff",
+                        "outline": "#8c7166",
+                        "on-primary-fixed": "#351000",
+                        "on-surface": "#251913",
+                        "inverse-primary": "#ffb693",
+                        "surface-tint": "#a04100",
+                        "secondary-fixed": "#e9e0e1",
+                        "on-secondary-container": "#696364",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#cdc4c5",
+                        "surface-variant": "#f5ded4",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "label-bold": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["DM Sans"],
+                        "label-sm": ["DM Sans"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <style>
+        body { font-family: 'DM Sans', sans-serif; background-color: #fff8f6; color: #251913; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .industrial-border { border: 1px solid #e1e4e8; }
+        .shadow-ambient { shadow-color: rgba(35, 31, 32, 0.04); box-shadow: 0px 12px 32px rgba(35, 31, 32, 0.04); }
+        .btn-hover-scale { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .btn-hover-scale:hover { transform: scale(1.02); }
+        .btn-hover-scale:active { transform: scale(0.98); }
+        
+        /* Utility for hiding scrollbar in modal if needed */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background relative">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface dark:bg-ink-black border-b border-secondary/10 dark:border-white/10 flat no shadows">
+        <nav class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img alt="HAITEX Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMfi-HGQJ0SWQXEnVzjGIeffvhXXMhvnw1A639ynQI6ZwPS1aDIcW4zE1OPwW8wHfbwvdtiyKz_Rj61bJdXUF4xMrA1zW4COjUSrBCPPhIQxWgpGWQ6d-Xx22jh1ydDst9VgopZuFpIPl6-xtMwPtDDoNGfBcOAdZiD4GhQ_DqbHeBMblkntExbZz-vto9xF4QFPgWJ9vZFM8q18eipPl4bxJNGRwAkSTMH3OVxHg2agsDGtPzFKijlGWoMIx5X19viDM"/>
+                <span class="font-display-lg text-headline-md font-extrabold text-ink-black dark:text-surface tracking-tighter">HAITEX</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-stack-lg">
+                <a class="text-ink-black dark:text-surface font-label-bold hover:text-action-orange transition-colors" href="#layanan">Layanan</a>
+                <a class="text-ink-black dark:text-surface font-label-bold hover:text-action-orange transition-colors" href="#cara-kerja">Cara Kerja</a>
+                <a class="text-ink-black dark:text-surface font-label-bold hover:text-action-orange transition-colors" href="#katalog">Katalog</a>
+                <a class="text-ink-black dark:text-surface font-label-bold hover:text-action-orange transition-colors" href="#cta-akhir">Hubungi Kami</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="openWAModal()" class="hidden md:block px-6 py-3 bg-action-orange text-white font-label-bold rounded transition-opacity hover:opacity-90 active:scale-95 transition-transform">
+                    Mulai Custom
+                </button>
+                <button class="md:hidden text-ink-black">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-20">
+        <!-- Section 1: Hero Banner -->
+        <section class="relative min-h-[85vh] flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover" data-alt="A clean, high-end studio product shot of a premium black t-shirt floating in a minimalist industrial space..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgvbJcsjPy22NlY9UA_GUtJ3qSxMWhIaZ7aZKZycwSej-J4y59QrDy8XSRoPsmdZdcOf6UuNKvPNnGekbuqkPJp8COWh4kHBy-1aHGAHphho4mgbCMcVUVIhnwF1YK27KV6ktPSP-a0qQyF0DyB26Db1Cs1VInhRP6gOfFt0Hus4ta2RTB_eju-vYUDFnuswRnQzUNJs8bredFmMgqIVD3OUYBPnaz_-eTg7TjiQfzoSEpKKmbtDlh-Q"/>
+                <div class="absolute inset-0 bg-ink-black/40"></div>
+            </div>
+            <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full text-white">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-4 py-1.5 bg-action-orange text-white font-label-bold rounded mb-stack-md uppercase tracking-widest text-xs">
+                        Klik, Custom, Kirim.
+                    </span>
+                    <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg mb-stack-md">
+                        Bikin Kaos Satuan Tanpa Ribet. Pengalaman Sablon Terbaik, Langsung di Layar HP Kamu.
+                    </h1>
+                    <p class="font-body-md text-body-lg mb-stack-lg text-white/90">
+                        Bawa kemudahan toko sablon ke genggaman tangan. Mulai dari pilih bahan, lihat mockup, sampai pantau produksi—semua 100% online.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-stack-md mb-stack-lg">
+                        <button onclick="openWAModal()" class="w-full sm:w-auto px-8 py-4 bg-action-orange text-white font-label-bold rounded btn-hover-scale text-lg">
+                            Mulai Custom Kaosmu Sekarang
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-stack-md text-sm font-label-bold">
+                        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-action-orange">check_circle</span> Tanpa Minimum Order (MOQ)</span>
+                        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-action-orange">check_circle</span> Pengiriman Seluruh Indonesia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Problem & Agitation (Layanan) -->
+        <section id="layanan" class="py-24 bg-white">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-gutter items-center">
+                <div class="order-2 md:order-1">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black mb-stack-md">
+                        Masih Zaman Bikin Kaos Satuan Harus Datang ke Toko?
+                    </h2>
+                    <p class="font-body-md text-body-md text-garment-grey leading-relaxed">
+                        Biasanya, mau sablon satu kaos saja harus panas-panasan ke cabang, antre panjang, dan sering kali nunggu tanpa kepastian produksi. Dengan Haitex, kami memindahkan seluruh pengalaman toko sablon favoritmu ke dalam satu sistem digital-native yang ramah dan cepat. Tanpa macet, tanpa antre. Cukup buka HP, dan biarkan kami yang bekerja.
+                    </p>
+                </div>
+                <div class="order-1 md:order-2 industrial-border rounded-xl p-8 bg-surface-muted flex justify-center items-center">
+                    <div class="relative w-full aspect-square max-w-sm">
+                        <div class="absolute inset-0 border-2 border-dashed border-action-orange/30 rounded-full animate-spin-slow" style="animation-duration: 20s;"></div>
+                        <div class="absolute inset-4 border-2 border-dashed border-ink-black/10 rounded-full"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-action-orange text-8xl" style="font-variation-settings: 'FILL' 1;">timer_off</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works -->
+        <section id="cara-kerja" class="py-24 bg-surface-muted">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black mb-stack-sm">
+                        Cara Kerja Haitex: Semudah 1, 2, 3.
+                    </h2>
+                    <div class="h-1 w-20 bg-action-orange mx-auto"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-gutter">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-8 industrial-border rounded shadow-ambient flex flex-col items-center text-center">
+                        <div class="w-24 h-24 mb-6 flex items-center justify-center">
+                            <img alt="KLIK Icon" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGjkkzrA2uWwADZLj0axAgQ77uO3DxiFnQGX8Q_x1nqEUufz6GTv_-8bQlqO1pjpPa74j4UGgqug-T2MfhzLSnuBtf-UQA4Q07TVHzL6rdr10-ExbgChM_EC6JZn4jIO8Vh45l1ViA6jJKVaJpCCRVzhDczdatf7YQOUacmus6IDCIB5aaupRWpKuwuX1AoydExIIM-vO-TJd1jYmsX80rJjToepl7dn-_TEHgKbl9kbUjU1Mt-kO7g"/>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-ink-black mb-stack-sm uppercase">1. KLIK</h3>
+                        <p class="font-body-md text-body-md text-garment-grey">
+                            Eksplorasi katalog kami dan pilih bahan kaos premium yang paling pas untuk gayamu.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-white p-8 industrial-border rounded shadow-ambient flex flex-col items-center text-center">
+                        <div class="w-24 h-24 mb-6 flex items-center justify-center">
+                            <img alt="CUSTOM Icon" class="w-full h-auto transform rotate-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGjkkzrA2uWwADZLj0axAgQ77uO3DxiFnQGX8Q_x1nqEUufz6GTv_-8bQlqO1pjpPa74j4UGgqug-T2MfhzLSnuBtf-UQA4Q07TVHzL6rdr10-ExbgChM_EC6JZn4jIO8Vh45l1ViA6jJKVaJpCCRVzhDczdatf7YQOUacmus6IDCIB5aaupRWpKuwuX1AoydExIIM-vO-TJd1jYmsX80rJjToepl7dn-_TEHgKbl9kbUjU1Mt-kO7g"/>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-ink-black mb-stack-sm uppercase">2. CUSTOM</h3>
+                        <p class="font-body-md text-body-md text-garment-grey">
+                            Upload desain andalanmu. Sistem kami akan langsung menampilkan preview mockup agar kamu tahu persis hasil akhirnya sebelum membayar.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-white p-8 industrial-border rounded shadow-ambient flex flex-col items-center text-center">
+                        <div class="w-24 h-24 mb-6 flex items-center justify-center">
+                            <img alt="KIRIM Icon" class="w-full h-auto transform -rotate-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGjkkzrA2uWwADZLj0axAgQ77uO3DxiFnQGX8Q_x1nqEUufz6GTv_-8bQlqO1pjpPa74j4UGgqug-T2MfhzLSnuBtf-UQA4Q07TVHzL6rdr10-ExbgChM_EC6JZn4jIO8Vh45l1ViA6jJKVaJpCCRVzhDczdatf7YQOUacmus6IDCIB5aaupRWpKuwuX1AoydExIIM-vO-TJd1jYmsX80rJjToepl7dn-_TEHgKbl9kbUjU1Mt-kO7g"/>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-ink-black mb-stack-sm uppercase">3. KIRIM</h3>
+                        <p class="font-body-md text-body-md text-garment-grey">
+                            Selesaikan pembayaran dengan aman, dan pesananmu langsung masuk antrean produksi untuk dikirim ke depan pintu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Reason to Believe (Katalog) -->
+        <section id="katalog" class="py-24 bg-white">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-ink-black mb-16 text-center md:text-left">
+                    Kenapa Harus Haitex?
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <!-- Point 1 -->
+                    <div class="p-6 industrial-border rounded hover:border-action-orange transition-colors bg-white h-full flex flex-col">
+                        <div class="w-12 h-12 bg-surface-muted rounded flex items-center justify-center mb-stack-md">
+                            <span class="material-symbols-outlined text-action-orange">inventory_2</span>
+                        </div>
+                        <h4 class="font-label-bold text-headline-md mb-stack-sm leading-tight">Pesan 1 Pcs? Tetap Kami Layani Sepenuh Hati.</h4>
+                        <p class="font-body-md text-sm text-garment-grey">Suka dengan kualitas sablon standar industri tapi cuma butuh satu? Di Haitex, tidak ada Minimum Order Quantity (MOQ). Bikin satu atau seratus, kualitasnya tetap juara.</p>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="p-6 industrial-border rounded hover:border-action-orange transition-colors bg-white h-full flex flex-col">
+                        <div class="w-12 h-12 bg-surface-muted rounded flex items-center justify-center mb-stack-md">
+                            <span class="material-symbols-outlined text-action-orange">devices</span>
+                        </div>
+                        <h4 class="font-label-bold text-headline-md mb-stack-sm leading-tight">Full Online End-to-End.</h4>
+                        <p class="font-body-md text-sm text-garment-grey">Tidak perlu buang waktu ke cabang. Dari proses upload desain, penyesuaian ukuran, hingga checkout, semuanya terintegrasi mulus di dalam satu website.</p>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="lg:col-span-2 p-6 bg-ink-black rounded text-white flex flex-col md:flex-row gap-gutter overflow-hidden relative group">
+                        <div class="flex-1 z-10">
+                            <div class="w-12 h-12 bg-white/10 rounded flex items-center justify-center mb-stack-md">
+                                <span class="material-symbols-outlined text-action-orange">track_changes</span>
+                            </div>
+                            <h4 class="font-label-bold text-headline-md mb-stack-sm leading-tight">Tracking Produksi Transparan.</h4>
+                            <p class="font-body-md text-sm text-white/70 mb-6">Selamat tinggal drama 'kaos saya sampai mana?'. Di Haitex, kamu tidak cuma menunggu. Kamu bisa memantau progress produksi pesananmu secara real-time.</p>
+                        </div>
+                        <div class="flex-1 flex justify-center items-center relative overflow-hidden rounded-lg">
+                            <img alt="Production Tracking UI" class="w-full h-auto rounded shadow-2xl transition-transform group-hover:scale-105 duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvy34yjZWiUPX0XBiYysqsyTIiCKtTbiCmQh2FMHv5fz7_6CGEHCEJStQ_ydBA_djOYV_7XNxxEdOqgg1Ux4BpGmRHzh-u8wTeZAdmROsW-qqDOH6yLd0VlM-DmxipLaC723Ef7_6y3YHlNmRXmfHLqR_stvTokNdLP8Lrz9lZRkTeu8_HiEw_dHvrpKOLDrx1_Yezix2J5hL9qpL_PEuNglWwtj64iLuZ9vjfIunLfTN8aIqizp683w"/>
+                        </div>
+                    </div>
+                    <!-- Point 4 -->
+                    <div class="lg:col-span-2 p-6 industrial-border rounded hover:border-action-orange transition-colors bg-white flex flex-col md:flex-row items-center gap-gutter">
+                        <div class="w-full md:w-1/3 h-48 bg-surface-muted rounded flex items-center justify-center overflow-hidden">
+                            <img class="w-full h-full object-cover" data-alt="A map of Indonesia with connecting glowing orange lines..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSFpp33NnA6GW-XBcu5ndPCYRkGVtA8kFcds2kA03IYc4kTbVQstE4VcGPpkjLVgjJ9FTrViVbordnh93lnh_vxhdlWJzJgA_r7jsYvMF1dWPEWGVKZNaHrOTxfzy69e8ODEQrzq6iKgTWNLR6zB8HW-N37EVCzlTsH_Y1ZvQtAOeVg76qxYhNf0JJebxZkTWbobdzuJ1qON8uPUDW93SqBJ4LkBRhfurdovh2H1EQzpoHf568XsojZw"/>
+                        </div>
+                        <div class="flex-1">
+                            <div class="w-12 h-12 bg-surface-muted rounded flex items-center justify-center mb-stack-md">
+                                <span class="material-symbols-outlined text-action-orange">local_shipping</span>
+                            </div>
+                            <h4 class="font-label-bold text-headline-md mb-stack-sm">Jangkauan Nasional.</h4>
+                            <p class="font-body-md text-sm text-garment-grey">Di mana pun kamu berada, tidak perlu khawatir soal jarak cabang. Kaos custom impianmu siap kami kirim ke seluruh pelosok Indonesia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Final CTA (Hubungi Kami / Testimoni Route) -->
+        <section id="cta-akhir" class="py-24 bg-surface-container-low border-y border-action-orange/10">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+                <h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-ink-black mb-stack-sm">
+                    Siap Mewujudkan Desainmu Jadi Nyata?
+                </h2>
+                <p class="font-body-lg text-body-lg text-garment-grey mb-stack-lg max-w-2xl mx-auto">
+                    Jangan biarkan desain kerenmu cuma tersimpan di galeri HP. Mulai custom sekarang dan lihat bedanya.
+                </p>
+                
+                <div class="flex flex-col items-center gap-6">
+                    <button onclick="openWAModal()" class="px-10 py-5 bg-action-orange text-white font-label-bold rounded-xl btn-hover-scale text-xl shadow-xl shadow-action-orange/20">
+                        Buat Kaos Satuan Saya Sekarang
+                    </button>
+                    
+                    <div class="p-6 bg-white industrial-border rounded-xl max-w-lg w-full flex items-center gap-4 text-left cursor-pointer hover:border-action-orange transition-colors" onclick="openWAModal()">
+                        <div class="bg-green-100 p-3 rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined text-green-600">chat</span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-label-bold text-ink-black">Butuh Bantuan? Hubungi Kami via WhatsApp</p>
+                            <!-- Tautan dialihkan ke popup modal -->
+                            <span class="text-action-orange font-bold text-lg hover:underline transition-all">089632856200</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Component -->
+    <footer class="bg-ink-black dark:bg-black w-full py-stack-lg">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md">
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <div class="flex items-center gap-4">
+                    <img alt="HAITEX Logo" class="h-10 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyhaiXiDNb6ORQ139sjJsemJAgW3C5CFeGkz-8aQbCcuwYBwFd3g7SlF84w1fnj1TLWlFx3i1kKnNavodewWL4Te7KJkHge4Up2n7I6CyCxsI4TzW9a_GqES2VOg5m6LWudnRi-sQWcB77K_gR5OvduzngrHP6B6Y7YgY85tNdLqqKIdH3xs7dP4ds5RP7NIRSenCiGI_Xq9ocRX013msfaYLMi_SC9AdgBmfpvRyPSjJHqtO3cPaupsRCn4XV46sWyDM"/>
+                    <span class="font-display-lg text-headline-md font-bold text-surface">HAITEX</span>
+                </div>
+                <p class="text-garment-grey text-body-md text-sm">© 2024 HAITEX Custom Apparel. Click, Custom, Send.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-stack-md">
+                <a class="text-garment-grey hover:text-surface transition-colors font-body-md text-body-md" href="#">Syarat &amp; Ketentuan</a>
+                <a class="text-garment-grey hover:text-surface transition-colors font-body-md text-body-md" href="#">Kebijakan Privasi</a>
+                <a class="text-garment-grey hover:text-surface transition-colors font-body-md text-body-md" href="#">Hubungi Kami</a>
+                <a class="text-garment-grey hover:text-surface transition-colors font-body-md text-body-md" href="#">Instagram</a>
+                <a class="text-garment-grey hover:text-surface transition-colors font-body-md text-body-md" href="javascript:void(0)" onclick="openWAModal()">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Form Modal (Hidden by Default) -->
+    <div id="waModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div class="bg-white rounded-xl shadow-ambient max-w-md w-full mx-4 overflow-hidden transform scale-95 transition-transform duration-300" id="waModalContent">
+            <!-- Modal Header -->
+            <div class="bg-surface-muted px-6 py-4 flex justify-between items-center border-b border-secondary/10">
+                <div class="flex items-center gap-2 text-action-orange">
+                    <span class="material-symbols-outlined">chat</span>
+                    <h3 class="font-headline-md text-lg text-ink-black m-0">Hubungi HAITEX</h3>
+                </div>
+                <button onclick="closeWAModal()" class="text-garment-grey hover:text-action-orange transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Body (Form) -->
+            <div class="p-6">
+                <p class="font-body-md text-sm text-garment-grey mb-6">Silakan isi form di bawah ini agar kami bisa melayani Anda dengan lebih baik melalui WhatsApp.</p>
+                
+                <form id="waForm" onsubmit="submitWAForm(event)">
+                    <div class="mb-4">
+                        <label for="waName" class="block font-label-bold text-ink-black mb-2">Nama Lengkap</label>
+                        <input type="text" id="waName" required placeholder="Masukkan nama Anda" 
+                               class="w-full px-4 py-3 rounded-lg border border-garment-grey/30 focus:border-action-orange focus:ring-1 focus:ring-action-orange outline-none transition-all font-body-md text-ink-black">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="waNumber" class="block font-label-bold text-ink-black mb-2">Nomor WhatsApp</label>
+                        <input type="tel" id="waNumber" required placeholder="Contoh: 081234567890" 
+                               class="w-full px-4 py-3 rounded-lg border border-garment-grey/30 focus:border-action-orange focus:ring-1 focus:ring-action-orange outline-none transition-all font-body-md text-ink-black">
+                    </div>
+                    
+                    <button type="submit" class="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-label-bold rounded-lg btn-hover-scale flex justify-center items-center gap-2 text-lg shadow-lg shadow-green-500/20">
+                        <span class="material-symbols-outlined text-white text-base">send</span>
+                        Lanjutkan ke WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // --- Animation Observer ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+
+        // --- WhatsApp Modal Logic ---
+        const waModal = document.getElementById('waModal');
+        const waModalContent = document.getElementById('waModalContent');
+
+        function openWAModal() {
+            // Remove hidden to make it display flex
+            waModal.classList.remove('hidden');
+            waModal.classList.add('flex');
+            
+            // Small delay to allow CSS transitions to trigger
+            setTimeout(() => {
+                waModal.classList.remove('opacity-0');
+                waModal.classList.add('opacity-100');
+                waModalContent.classList.remove('scale-95');
+                waModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeWAModal() {
+            // Start exit transition
+            waModal.classList.remove('opacity-100');
+            waModal.classList.add('opacity-0');
+            waModalContent.classList.remove('scale-100');
+            waModalContent.classList.add('scale-95');
+            
+            // Wait for transition to finish before hiding completely
+            setTimeout(() => {
+                waModal.classList.add('hidden');
+                waModal.classList.remove('flex');
+                document.getElementById('waForm').reset(); // reset form
+            }, 300);
+        }
+
+        // Close modal when clicking outside of it
+        waModal.addEventListener('click', function(e) {
+            if (e.target === waModal) {
+                closeWAModal();
+            }
+        });
+
+        // --- Handle WhatsApp Form Submission ---
+        function submitWAForm(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('waName').value.trim();
+            const waInput = document.getElementById('waNumber').value.trim();
+            
+            // Admin's WhatsApp number (using format 62xxx instead of 08xxx for API compatibility)
+            const adminWA = "6289632856200"; 
+            
+            // Compose the message
+            const message = `Halo Admin HAITEX!\n\nPerkenalkan saya *${name}*.\n(Nomor WA saya: ${waInput})\n\nSaya tertarik untuk konsultasi / order custom kaos satuan.`;
+            
+            // Build WhatsApp API URL
+            const whatsappURL = `https://wa.me/${adminWA}?text=${encodeURIComponent(message)}`;
+            
+            // Open in new tab/window
+            window.open(whatsappURL, '_blank');
+            
+            // Close the modal afterwards
+            closeWAModal();
+        }
+    </script>
+</body>
+</html>
